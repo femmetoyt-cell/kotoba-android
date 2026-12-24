@@ -9,7 +9,9 @@ data class KanjiLesson(
     val kunReadings: String,
     val components: String,
     val mnemonic: String,
-    val words: List<Pair<String, String>>
+    val words: List<Pair<String, String>>,
+    val sentence: String,
+    val translation: String
 )
 
 object Curriculum {
@@ -31,17 +33,17 @@ object Curriculum {
 
     // Introductory teaching sequence only; not a claim about corpus frequency.
     val starterKanji = listOf(
-        KanjiLesson("人","person","person; human","ジン・ニン","ひと","A person-shaped character with two supporting strokes.","Picture two legs supporting a standing person.", listOf("人 (ひと)" to "person", "人口 (じんこう)" to "population")),
-        KanjiLesson("日","sun / day","sun; day","ニチ・ジツ","ひ・か","A framed shape representing the sun.","Imagine the sun as a bright shape in the sky.", listOf("日本 (にほん)" to "Japan", "日曜日 (にちようび)" to "Sunday")),
-        KanjiLesson("月","moon / month","moon; month","ゲツ・ガツ","つき","A curved shape associated with the moon.","Picture a crescent moon inside a simple outline.", listOf("月 (つき)" to "moon", "月曜日 (げつようび)" to "Monday")),
-        KanjiLesson("火","fire","fire","カ","ひ","The character depicts flickering flames.","Imagine two sparks rising from a central flame.", listOf("火 (ひ)" to "fire", "火山 (かざん)" to "volcano")),
-        KanjiLesson("水","water","water","スイ","みず","A central stream with drops branching away.","Picture water flowing outward from a stream.", listOf("水 (みず)" to "water", "水曜日 (すいようび)" to "Wednesday")),
-        KanjiLesson("木","tree","tree; wood","モク・ボク","き・こ-","A trunk with branches and roots.","Picture a tree with a trunk, branches, and roots.", listOf("木 (き)" to "tree", "木曜日 (もくようび)" to "Thursday")),
-        KanjiLesson("金","metal / gold","gold; metal; money","キン・コン","かね・かな-","A metal-like form with a central structure.","Imagine a valuable metal ingot.", listOf("お金 (おかね)" to "money", "金曜日 (きんようび)" to "Friday")),
-        KanjiLesson("土","earth / soil","soil; ground","ド・ト","つち","A vertical mark rising from a ground line.","Picture a sprout or marker standing in soil.", listOf("土 (つち)" to "soil", "土曜日 (どようび)" to "Saturday")),
-        KanjiLesson("山","mountain","mountain","サン","やま","Three peaks rising from a shared base.","Picture a mountain range with three peaks.", listOf("山 (やま)" to "mountain", "火山 (かざん)" to "volcano")),
-        KanjiLesson("川","river","river","セン","かわ","Three flowing vertical streams.","Picture three channels of a river.", listOf("川 (かわ)" to "river")),
-        KanjiLesson("田","rice field","rice paddy; field","デン","た","A field divided into four plots.","Picture a paddy field seen from above.", listOf("田 (た)" to "rice field", "田んぼ (たんぼ)" to "rice paddy")),
-        KanjiLesson("口","mouth / opening","mouth; opening","コウ・ク","くち","A square opening.","Picture an open mouth as a simple square.", listOf("口 (くち)" to "mouth", "入口 (いりぐち)" to "entrance"))
+        KanjiLesson("人","person","person; human","ジン・ニン","ひと","A person-shaped character with two supporting strokes.","Picture two legs supporting a standing person.", listOf("人 (ひと)" to "person", "人口 (じんこう)" to "population"), "これは人です。", "This is a person."),
+        KanjiLesson("日","sun / day","sun; day","ニチ・ジツ","ひ・か","A framed shape representing the sun.","Imagine the sun as a bright shape in the sky.", listOf("日本 (にほん)" to "Japan", "日曜日 (にちようび)" to "Sunday"), "日本です。", "It is Japan."),
+        KanjiLesson("月","moon / month","moon; month","ゲツ・ガツ","つき","A curved shape associated with the moon.","Picture a crescent moon inside a simple outline.", listOf("月 (つき)" to "moon", "月曜日 (げつようび)" to "Monday"), "月です。", "It is the moon."),
+        KanjiLesson("火","fire","fire","カ","ひ","The character depicts flickering flames.","Imagine two sparks rising from a central flame.", listOf("火 (ひ)" to "fire", "火山 (かざん)" to "volcano"), "これは火です。", "This is fire."),
+        KanjiLesson("水","water","water","スイ","みず","A central stream with drops branching away.","Picture water flowing outward from a stream.", listOf("水 (みず)" to "water", "水曜日 (すいようび)" to "Wednesday"), "これは水です。", "This is water."),
+        KanjiLesson("木","tree","tree; wood","モク・ボク","き・こ-","A trunk with branches and roots.","Picture a tree with a trunk, branches, and roots.", listOf("木 (き)" to "tree", "木曜日 (もくようび)" to "Thursday"), "これは木です。", "This is a tree."),
+        KanjiLesson("金","metal / gold","gold; metal; money","キン・コン","かね・かな-","A metal-like form with a central structure.","Imagine a valuable metal ingot.", listOf("お金 (おかね)" to "money", "金曜日 (きんようび)" to "Friday"), "これは金です。", "This is gold / metal."),
+        KanjiLesson("土","earth / soil","soil; ground","ド・ト","つち","A vertical mark rising from a ground line.","Picture a sprout or marker standing in soil.", listOf("土 (つち)" to "soil", "土曜日 (どようび)" to "Saturday"), "これは土です。", "This is soil."),
+        KanjiLesson("山","mountain","mountain","サン","やま","Three peaks rising from a shared base.","Picture a mountain range with three peaks.", listOf("山 (やま)" to "mountain", "火山 (かざん)" to "volcano"), "日本の山です。", "It is a mountain in Japan."),
+        KanjiLesson("川","river","river","セン","かわ","Three flowing vertical streams.","Picture three channels of a river.", listOf("川 (かわ)" to "river"), "これは川です。", "This is a river."),
+        KanjiLesson("田","rice field","rice paddy; field","デン","た","A field divided into four plots.","Picture a paddy field seen from above.", listOf("田 (た)" to "rice field", "田んぼ (たんぼ)" to "rice paddy"), "これは田です。", "This is a rice field."),
+        KanjiLesson("口","mouth / opening","mouth; opening","コウ・ク","くち","A square opening.","Picture an open mouth as a simple square.", listOf("口 (くち)" to "mouth", "入口 (いりぐち)" to "entrance"), "これは口です。", "This is a mouth.")
     )
 }
