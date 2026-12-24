@@ -186,7 +186,13 @@ private fun ReviewScreen() {
     val prefs = remember { context.getSharedPreferences("kotoba_reviews", 0) }
     var index by remember { mutableIntStateOf(0) }
     var feedback by remember { mutableStateOf("Choose how well you recalled the meaning.") }
-    var state by remember { mutableStateOf(ReviewState()) }
+    var state by remember(index) {
+        mutableStateOf(ReviewState(
+            stabilityDays = prefs.getFloat(lesson.character + "_stability", 0.4f).toDouble(),
+            difficulty = prefs.getFloat(lesson.character + "_difficulty", 5.0f).toDouble(),
+            repetitions = prefs.getInt(lesson.character + "_reps", 0)
+        ))
+    }
     val lesson = Curriculum.starterKanji[index]
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Review", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -207,7 +213,8 @@ private fun ReviewScreen() {
                     state = result.state
                     prefs.edit().putFloat(lesson.character + "_stability", result.state.stabilityDays.toFloat())
                         .putFloat(lesson.character + "_difficulty", result.state.difficulty.toFloat())
-                        .putInt(lesson.character + "_reps", result.state.repetitions).apply()
+                        .putInt(lesson.character + "_reps", result.state.repetitions)
+                        .putLong(lesson.character + "_due_at", System.currentTimeMillis() + (result.intervalDays * 86_400_000.0).toLong()).apply()
                     feedback = when (grade) {
                         Grade.AGAIN -> "Again • review immediately"
                         Grade.HARD -> "Hard • next in %.1f days".format(result.intervalDays)
