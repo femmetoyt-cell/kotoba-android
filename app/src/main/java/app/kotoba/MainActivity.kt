@@ -186,6 +186,7 @@ private fun ReviewScreen() {
     val prefs = remember { context.getSharedPreferences("kotoba_reviews", 0) }
     var index by remember { mutableIntStateOf(0) }
     var feedback by remember { mutableStateOf("Choose how well you recalled the meaning.") }
+    val lesson = Curriculum.starterKanji[index]
     var state by remember(index) {
         mutableStateOf(ReviewState(
             stabilityDays = prefs.getFloat(lesson.character + "_stability", 0.4f).toDouble(),
@@ -193,7 +194,6 @@ private fun ReviewScreen() {
             repetitions = prefs.getInt(lesson.character + "_reps", 0)
         ))
     }
-    val lesson = Curriculum.starterKanji[index]
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Review", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text("Recall the meaning before revealing it.")
