@@ -163,6 +163,9 @@ private fun KanjiScreen() {
                     Text("On: ${lesson.onReadings}    Kun: ${lesson.kunReadings}")
                     Text("Vocabulary", fontWeight = FontWeight.SemiBold)
                     lesson.words.forEach { (word, meaning) -> Text("$word — $meaning") }
+                    Text("Use it in a sentence", fontWeight = FontWeight.SemiBold)
+                    Text(lesson.sentence, fontSize = 23.sp)
+                    Text(lesson.translation, style = MaterialTheme.typography.bodySmall)
                 }
                 Spacer(Modifier.weight(1f))
                 OutlinedButton(onClick = { showDetails = !showDetails }, modifier = Modifier.fillMaxWidth()) {
